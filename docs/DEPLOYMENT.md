@@ -1,12 +1,12 @@
 # Deployment guide — Windows and GitHub Pages
 
-Prepared on 2026-10-23; repository connection updated on 2026-12-01. The dedicated repository is [delsorainc/delsora-website](https://github.com/delsorainc/delsora-website), and the existing checkout's `origin` is configured to its HTTPS Git URL. Source upload is authorized. Website deployment and DNS changes remain future manual actions.
+Prepared on 2026-10-23; repository and publication status updated on 2026-12-01. The dedicated repository is [delsorainc/delsora-website](https://github.com/delsorainc/delsora-website), and the existing checkout's `origin` is configured to its HTTPS Git URL. The website is published at [the GitHub Pages URL](https://delsorainc.github.io/delsora-website/). Custom-domain and DNS changes remain future manual actions.
 
 ## Approval boundary
 
 Creating a remote repository, pushing code, deploying a public site and changing DNS each require the owner's explicit authorization. Commands below are instructions for that approved work, not a record of completed actions. The supplied workflow runs only through `workflow_dispatch`; it has no push or pull-request trigger.
 
-The owner has created the dedicated repository and authorized its connection and source upload. For this existing checkout, skip repository creation and `git remote add origin`; use the configured remote. Publishing and DNS changes have not been authorized by the repository connection.
+The owner has created the dedicated repository and separately authorized its connection, source upload and initial GitHub Pages publication. For this existing checkout, skip repository creation and `git remote add origin`; use the configured remote. DNS changes and domain redirects still require separate approval.
 
 ## 1. Prepare a dedicated repository
 
@@ -42,7 +42,7 @@ After publication is authorized:
 2. Configure the `github-pages` deployment environment to allow `main`. Add a required reviewer if desired and supported by the account.
 3. In **Actions**, select **Deploy corporate website (manual)** and **Run workflow**, choosing `main`.
 4. The workflow validates the source, exports exactly the public files, validates that export, and deploys it. Documentation, tools, Git metadata and local QA output are excluded from the deployed artifact. The repository itself remains public.
-5. Confirm that both languages and assets load at the returned deployment URL. The initial project URL may include `/delsora-website/`; relative asset and language links accommodate that path. The 404 page and canonical URLs intentionally target the final custom-domain root.
+5. Confirm that both languages and assets load at the returned deployment URL. The initial project URL includes `/delsora-website/`; relative asset and language links accommodate that path. The workflow uses GitHub Pages metadata to adapt the generated 404 links to the deployment path. Canonical URLs and the sitemap intentionally target the planned custom domain.
 
 If the custom-domain field is available before the first deployment, set it as described below. If GitHub requires an initial build before showing it, obtain approval for the initial `github.io` deployment, then configure the custom domain **before changing its routing DNS**.
 

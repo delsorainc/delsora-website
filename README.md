@@ -2,6 +2,8 @@
 
 An independent, bilingual, pre-launch website for **LES ENTREPRISES DELSORA INC.**
 
+Published on GitHub Pages: [English](https://delsorainc.github.io/delsora-website/) · [Français](https://delsorainc.github.io/delsora-website/fr/). Custom-domain and redirect setup remains pending; DNS has not been changed.
+
 Project location: `D:\Dev\Business\DelsoraWebsite`. All website source, assets, tools, documentation, local previews and QA output belong here. This project has its own Git repository and no relationship or dependency on any private software repository. Do not relocate it without approval.
 
 The implementation is static HTML, shared CSS and local SVG assets. The published site contains **no JavaScript**, packages, external fonts, analytics, cookies, contact forms, tracking or third-party integrations. Node.js is used only for local tooling and deployment preparation; visitors need no JavaScript.
@@ -65,6 +67,8 @@ The implementation was also tested with the locally available Node.js 21.7.3 usi
 
 The export script replaces only the fixed `.local/site` staging folder. It never edits source files or deploys. Do not place work you wish to keep in that generated staging folder.
 
+For a project-path deployment, the workflow automatically supplies `DELSORA_BASE_PATH` from GitHub Pages metadata. The exporter adjusts only the generated error page's root links; source files remain suitable for a domain-root deployment. To check that variant locally, set `$env:DELSORA_BASE_PATH = '/delsora-website'`, run the export and export validation, then clear it with `Remove-Item Env:DELSORA_BASE_PATH`. Run the export again with the variable cleared to restore the domain-root version.
+
 ## Edit and maintain
 
 1. Edit both `index.html` and `fr/index.html` in UTF-8. Keep the content equivalent; consult `docs/CONTENT-REVIEW.md`.
@@ -84,6 +88,6 @@ The site itself sets no cookies or browser storage. Hosting infrastructure may p
 
 A separate local Git repository uses `main`. Its `origin` is [delsorainc/delsora-website](https://github.com/delsorainc/delsora-website). Source uploads use the authenticated GitHub account's no-reply commit address, keeping a personal email out of the public commit metadata.
 
-Source upload to this dedicated repository is authorized. **Publishing the website and changing DNS remain separate actions requiring explicit approval.** The workflow runs manually; a source push does not trigger it. Follow [the deployment guide](docs/DEPLOYMENT.md) for Pages setup, the custom domain, HTTPS, `www.delsora.com`, and HTTPS redirects for `delsora.ca` and `www.delsora.ca`.
+The initial website publication was authorized and completed through GitHub Pages. The workflow runs manually; a source push does not trigger it. **DNS changes and domain redirects still require explicit approval.** Follow [the deployment guide](docs/DEPLOYMENT.md) for the custom domain, HTTPS, `www.delsora.com`, and HTTPS redirects for `delsora.ca` and `www.delsora.ca`.
 
 All static source and assets can be maintained and redeployed independently. There are no services, secrets or application infrastructure to migrate.

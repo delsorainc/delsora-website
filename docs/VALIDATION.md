@@ -2,7 +2,7 @@
 
 Source and export revalidated: **2026-12-01**, America/Toronto. Browser and visual checks below were last run on **2026-10-23**; the website's HTML and CSS have not changed since those checks.
 
-Result: **PASS — local implementation and source export validated.** The owner-created dedicated repository is connected for authorized source upload. Website publication and DNS configuration remain separate manual steps.
+Result: **PASS — local implementation and source export validated.** The website has been published with approval at [GitHub Pages](https://delsorainc.github.io/delsora-website/). The live English and French HTML match the source and their assets are available. DNS configuration remains pending and has not been changed.
 
 ## Automated results
 
@@ -10,7 +10,7 @@ Result: **PASS — local implementation and source export validated.** The owner
 | --- | --- |
 | `node scripts/validate.mjs` | 172 source checks passed |
 | `node scripts/export-site.mjs` | 11 allowlisted public files prepared locally |
-| `node scripts/validate.mjs --export` | 173 checks passed, including exact export contents |
+| `node scripts/validate.mjs --export` | 173 checks passed for both domain-root and `/delsora-website` exports, including exact export contents |
 | `node --experimental-websocket scripts/browser-check.mjs` | 127 browser / HTTP / direct-file checks passed |
 | `node --check` on all six `.mjs` tooling files | Passed |
 | Separate Git root and branch | `D:/Dev/Business/DelsoraWebsite`, branch `main` |
@@ -48,17 +48,17 @@ Validation covers local asset and page links, fragment targets, image alt attrib
 
 The English and French pages have equivalent section and focus-area structure: an introduction, six future focus areas and company identity. The standalone status section and its navigation link are removed; the brief development and availability notice remains beneath the introduction. A manual editorial review confirmed the development stage, lack of current commercial availability, corporate identity, trademark ownership notice and pending registration status. The application number and its dedicated detail row are omitted. Internal corporate planning details and target dates have been removed from both languages, metadata and repository documentation. See [the bilingual content review](CONTENT-REVIEW.md).
 
-The complete public export is **34,728 bytes** (about 33.9 KiB), before server compression. It contains static pages, shared CSS, three SVG assets, domain and search-engine files. The source repository, development scripts, documentation and browser artifacts are not in the export. The official Pages artifact action may omit dotfiles such as `.nojekyll`; Actions publishing does not need that marker.
+The domain-root public export is **34,728 bytes** (about 33.9 KiB), before server compression. Project-path exports add the path prefix to the generated error page's links. It contains static pages, shared CSS, three SVG assets, domain and search-engine files. The source repository, development scripts, documentation and browser artifacts are not in the export. The official Pages artifact action may omit dotfiles such as `.nojekyll`; Actions publishing does not need that marker.
 
-The GitHub workflow is deliberately manual and restricted to `main`. It validates source and export before deployment and uses the `github-pages` environment. It has not been run on GitHub.
+The GitHub workflow is deliberately manual and restricted to `main`. It validates source and export before deployment and uses the `github-pages` environment. Its initial publication completed successfully on GitHub. Live checks identified root-relative 404 links on the project URL; the exporter now adapts those links using the provider's base-path metadata. Both root and project-path exports have passed local validation.
 
 ## Limits and remaining manual setup
 
 - Chrome was tested locally; no claim is made of a complete assistive-technology, WCAG conformance or multi-browser audit.
 - The 640 px test exercises narrow layout reflow; it is not a separate browser zoom or enlarged-system-font test.
 - Corporate and trademark facts were supplied by the owner and were not independently verified in a registry.
-- GitHub Actions, public URLs, custom-domain routing, production HTTPS and `.ca` redirects require authorized remote setup and have not been tested live.
+- GitHub Actions publication, the live English and French pages, and HTTPS on the `github.io` URL have been verified. Custom-domain routing, custom-domain HTTPS and `.ca` redirects require authorized setup and have not been tested live.
 - The local preview adds defensive HTTP headers. GitHub Pages controls production headers; the preview headers are not a promise about production.
-- The dedicated repository is connected and source upload is authorized. The local commit identity uses the authenticated GitHub account's no-reply address. Website deployment and DNS / forwarding changes require separate approval. Instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
+- The dedicated repository is connected and initial website publication was authorized separately. The local commit identity uses the authenticated GitHub account's no-reply address. DNS / forwarding changes still require separate approval. Instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Re-runnable browser details and screenshots are saved locally in `.local/qa/results.json`, `en-1440.png`, `en-375.png`, `fr-1440.png` and `fr-375.png`. They are ignored by Git. No preview server or browser launched by the completed checks is intentionally left running.

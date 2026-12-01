@@ -25,12 +25,17 @@ jobs:
           node-version: '22'
       - name: Validate public source
         run: node scripts/validate.mjs
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Export public files only
         run: node scripts/export-site.mjs
+        env:
+          DELSORA_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Validate deployment export
         run: node scripts/validate.mjs --export
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+        env:
+          DELSORA_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload public website
         uses: actions/upload-pages-artifact@v4
         with:
