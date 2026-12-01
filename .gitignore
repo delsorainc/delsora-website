@@ -1,0 +1,28 @@
+# Local preview, staging and QA artifacts
+.local/
+node_modules/
+*.log
+# Credentials and editor / operating-system files
+.env
+.env.*
+*.key
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Publication audit: machine-local credentials and generated files
+!.env.example
+!.env.sample
+*.pfx
+*.p12
+*.pvk
+*.secrets.json
+secrets.json
+.venv/
+__pycache__/
+**/bin/
+**/obj/
+/_GitPublishReports/
