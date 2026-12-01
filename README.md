@@ -1,93 +1,70 @@
 # DELSORA™ corporate website
 
-An independent, bilingual, pre-launch website for **LES ENTREPRISES DELSORA INC.**
+Bilingual pre-launch website for **LES ENTREPRISES DELSORA INC.**
 
-Published on GitHub Pages: [English](https://delsorainc.github.io/delsora-website/) · [Français](https://delsorainc.github.io/delsora-website/fr/). Custom-domain and redirect setup remains pending; DNS has not been changed.
+Software products are under development and are not yet commercially available.
 
-Project location: `D:\Dev\Business\DelsoraWebsite`. All website source, assets, tools, documentation, local previews and QA output belong here. This project has its own Git repository and no relationship or dependency on any private software repository. Do not relocate it without approval.
+## Implementation
 
-The implementation is static HTML, shared CSS and local SVG assets. The published site contains **no JavaScript**, packages, external fonts, analytics, cookies, contact forms, tracking or third-party integrations. Node.js is used only for local tooling and deployment preparation; visitors need no JavaScript.
+The website uses static HTML, CSS and SVG assets. It has no client-side JavaScript, external fonts, analytics, tracking, cookies or contact forms. Node.js is used for development and deployment tools only. No package installation or application build is required.
 
-## Preview locally on Windows
+## Local preview
 
-Use PowerShell, Git for Windows and Node.js 22 or later. There is no `npm install` or compilation step.
+Use Node.js 22 or later. From the repository root, run:
 
 ```powershell
-Set-Location -LiteralPath 'D:\Dev\Business\DelsoraWebsite'
 node scripts/serve.mjs
 ```
 
-Open [English](http://127.0.0.1:4173/) or [Français](http://127.0.0.1:4173/fr/). Stop with **Ctrl+C**. For another port, run `node scripts/serve.mjs 4174`.
+Open [English](http://127.0.0.1:4173/) or [Français](http://127.0.0.1:4173/fr/). Press **Ctrl+C** to stop the preview.
 
-The server binds only to loopback and serves an explicit public-file allowlist. It does not expose the repository, documentation or development scripts. You can also open `D:\Dev\Business\DelsoraWebsite\index.html` or `D:\Dev\Business\DelsoraWebsite\fr\index.html` directly. Home and language links explicitly include `index.html` so Chrome opens the page instead of a folder listing. Use HTTP to test routing and the custom error page. Keep the production canonical URLs and sitemap as `/` and `/fr/`.
+The preview server binds to loopback and serves only public website files. The main pages can also be opened directly through `index.html` and `fr/index.html`; use the HTTP preview to test routing and error pages.
 
-## Files
+## Project structure
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | English home page, canonical path `/` |
-| `fr/index.html` | Equivalent French page, canonical path `/fr/` |
-| `404.html` | Bilingual error page; intended for a domain-root deployment |
-| `assets/styles.css` | Shared responsive, accessible styling and print rules |
-| `assets/mark.svg`, `assets/favicon.svg` | Original DELSORA graphic and browser icon |
-| `assets/geometry.svg` | Original abstract illustration; no product design depicted |
-| `CNAME` | Primary domain reference: `delsora.com` |
-| `.nojekyll`, `robots.txt`, `sitemap.xml` | Static hosting and search-engine configuration |
-| `scripts/site-files.mjs` | Exact list of files permitted in the public export |
-| `scripts/serve.mjs` | Local preview server using Node built-ins |
-| `scripts/validate.mjs` | Source and deployment-export checks |
-| `scripts/browser-check.mjs` | Optional Chrome / Edge layout and interaction checks |
-| `scripts/export-site.mjs` | Prepare `.local/site` without uploading anything |
-| `scripts/generate-geometry.mjs` | Optional reproduction of the abstract SVG artwork |
-| `.github/workflows/pages.yml` | GitHub Pages deployment, triggered manually only |
-| `docs/DEPLOYMENT.md` | GitHub, DNS, HTTPS, `.www` and `.ca` setup |
-| `docs/CONTENT-REVIEW.md` | English / French consistency and maintenance guidance |
-| `docs/VALIDATION.md` | Local verification results and limitations |
-| `.gitignore`, `.gitattributes` | Exclusions and cross-platform line endings |
+| `index.html` | English page |
+| `fr/index.html` | French page |
+| `404.html` | Bilingual error page |
+| `assets/` | Shared stylesheet and SVG artwork |
+| `CNAME`, `robots.txt`, `sitemap.xml` | Domain and search-engine configuration |
+| `scripts/` | Preview, validation and static export tools |
+| `.github/workflows/pages.yml` | Manually triggered GitHub Pages deployment |
+| `docs/` | Maintenance and deployment documentation |
 
-`.local/` is ignored by Git. It contains only local staging, screenshots, browser QA profiles and reports. It is never uploaded as a whole. The workflow uploads **only `.local/site`**, which contains the 11 explicitly permitted public files.
-
-## Run checks
+## Validation
 
 ```powershell
 node scripts/validate.mjs
 node scripts/export-site.mjs
 node scripts/validate.mjs --export
-node scripts/browser-check.mjs
 ```
 
-The optional browser check requires an installed Chrome or Edge. It opens an isolated, headless browser, starts and stops its own loopback preview server, and saves screenshots and `results.json` to `.local/qa`. It does not access an existing browser profile. If needed, select an installed browser for this PowerShell session:
+Optional browser checks require an installed Chrome or Edge:
 
 ```powershell
-$env:DELSORA_BROWSER = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 node scripts/browser-check.mjs
 ```
 
-The implementation was also tested with the locally available Node.js 21.7.3 using `node --experimental-websocket scripts/browser-check.mjs`. Prefer Node 22+ for ongoing maintenance. No browser automation package or browser download is required.
+Generated exports and QA output are stored in `.local/`, which is excluded from Git. The exporter replaces `.local/site`; keep source edits outside that generated directory. Only files listed in `scripts/site-files.mjs` are included in the website export.
 
-The export script replaces only the fixed `.local/site` staging folder. It never edits source files or deploys. Do not place work you wish to keep in that generated staging folder.
+## Maintenance
 
-For a project-path deployment, the workflow automatically supplies `DELSORA_BASE_PATH` from GitHub Pages metadata. The exporter adjusts only the generated error page's root links; source files remain suitable for a domain-root deployment. To check that variant locally, set `$env:DELSORA_BASE_PATH = '/delsora-website'`, run the export and export validation, then clear it with `Remove-Item Env:DELSORA_BASE_PATH`. Run the export again with the variable cleared to restore the domain-root version.
+- Update English and French content together and save files as UTF-8.
+- Keep product availability statements accurate and use DELSORA™ branding.
+- Preserve accessible headings, keyboard focus, language navigation and responsive layouts.
+- Validate changes and inspect both languages before deployment.
+- Keep credentials, personal information and confidential company material out of the repository.
 
-## Edit and maintain
+## Deployment
 
-1. Edit both `index.html` and `fr/index.html` in UTF-8. Keep the content equivalent; consult `docs/CONTENT-REVIEW.md`.
-2. Make shared design changes in `assets/styles.css`. Keep local resources self-hosted.
-3. Preserve semantic headings, visible keyboard focus, skip links, language labels, sufficient contrast and reduced-motion behaviour.
-4. Run the checks and inspect both languages on desktop and mobile. Review screenshots at their original size.
-5. Refresh the export after edits. Commit the source, not `.local/`.
-6. After explicit publication approval, push to the dedicated repository and manually run the Pages workflow. Pushing alone does not trigger it.
+Hosting uses GitHub Pages. In repository **Settings → Pages**, select **GitHub Actions** as the publishing source. To publish, open **Actions → Deploy corporate website (manual) → Run workflow** and select `main`.
 
-Review the website whenever the business status changes. Keep internal corporate planning and policies out of both the public website and this repository, which may become public. Update availability, notices and both languages only from confirmed company information. Update the copyright year as needed; it is intentionally static.
+The workflow validates the source, exports public files and deploys the export. Pushing a commit alone does not publish the website. The generated error page uses the deployment base path supplied by GitHub Pages.
 
-The artwork is decorative conceptual geometry, not a software screenshot or an unreleased technical design. Its generator is optional; the checked-in SVG is sufficient to serve the site. No personal address, phone number, email address, API key or private product source is included.
+The configured primary domain is `delsora.com`. DNS, HTTPS and redirects are managed separately from the static source. See [the deployment guide](docs/DEPLOYMENT.md) for configuration instructions.
 
-The site itself sets no cookies or browser storage. Hosting infrastructure may process normal request logs; this statement is not a claim that the eventual hosting provider processes no visitor data.
+## Trademark
 
-## Git and deployment
-
-A separate local Git repository uses `main`. Its `origin` is [delsorainc/delsora-website](https://github.com/delsorainc/delsora-website). Source uploads use the authenticated GitHub account's no-reply commit address, keeping a personal email out of the public commit metadata.
-
-The initial website publication was authorized and completed through GitHub Pages. The workflow runs manually; a source push does not trigger it. **DNS changes and domain redirects still require explicit approval.** Follow [the deployment guide](docs/DEPLOYMENT.md) for the custom domain, HTTPS, `www.delsora.com`, and HTTPS redirects for `delsora.ca` and `www.delsora.ca`.
-
-All static source and assets can be maintained and redeployed independently. There are no services, secrets or application infrastructure to migrate.
+DELSORA™ is a trademark of LES ENTREPRISES DELSORA INC. Registration pending.

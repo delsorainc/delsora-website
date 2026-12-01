@@ -1,12 +1,6 @@
 # Deployment guide — Windows and GitHub Pages
 
-Prepared on 2026-10-23; repository and publication status updated on 2026-12-01. The dedicated repository is [delsorainc/delsora-website](https://github.com/delsorainc/delsora-website), and the existing checkout's `origin` is configured to its HTTPS Git URL. The website is published at [the GitHub Pages URL](https://delsorainc.github.io/delsora-website/). Custom-domain and DNS changes remain future manual actions.
-
-## Approval boundary
-
-Creating a remote repository, pushing code, deploying a public site and changing DNS each require the owner's explicit authorization. Commands below are instructions for that approved work, not a record of completed actions. The supplied workflow runs only through `workflow_dispatch`; it has no push or pull-request trigger.
-
-The owner has created the dedicated repository and separately authorized its connection, source upload and initial GitHub Pages publication. For this existing checkout, skip repository creation and `git remote add origin`; use the configured remote. DNS changes and domain redirects still require separate approval.
+Instructions for deploying the DELSORA™ static website with GitHub Pages and configuring its custom domain. Run local commands from the repository root. The deployment workflow is manually triggered; a source push does not trigger publication.
 
 ## 1. Prepare a dedicated repository
 
@@ -19,7 +13,7 @@ After approval, create an **empty public** repository in the intended GitHub acc
 The local repository is already initialized on `main`. Choose the commit name and email deliberately; a GitHub no-reply address can avoid exposing a personal email. Replace all uppercase placeholders before running:
 
 ```powershell
-Set-Location -LiteralPath 'D:\Dev\Business\DelsoraWebsite'
+# Run from the repository root.
 git config --local user.name 'YOUR_PREFERRED_COMMIT_NAME'
 git config --local user.email 'YOUR_GITHUB_NOREPLY_EMAIL'
 node scripts/validate.mjs

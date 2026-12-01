@@ -2,7 +2,7 @@
 
 Source and export revalidated: **2026-12-01**, America/Toronto. Browser and visual checks below were last run on **2026-10-23**; the website's HTML and CSS have not changed since those checks.
 
-Result: **PASS — local implementation and source export validated.** The website has been published with approval at [GitHub Pages](https://delsorainc.github.io/delsora-website/). The live English and French HTML match the source and their assets are available. DNS configuration remains pending and has not been changed.
+Result: **PASS — local implementation and source export validated.** Live checks confirmed the English and French HTML match the source and their assets are available. DNS and certificate provisioning are managed separately from source validation.
 
 ## Automated results
 
@@ -13,11 +13,11 @@ Result: **PASS — local implementation and source export validated.** The websi
 | `node scripts/validate.mjs --export` | 173 checks passed for both domain-root and `/delsora-website` exports, including exact export contents |
 | `node --experimental-websocket scripts/browser-check.mjs` | 127 browser / HTTP / direct-file checks passed |
 | `node --check` on all six `.mjs` tooling files | Passed |
-| Separate Git root and branch | `D:/Dev/Business/DelsoraWebsite`, branch `main` |
+| Deployment branch | `main` |
 | Git remote | `origin`: `https://github.com/delsorainc/delsora-website.git` |
 | QA and staging exclusions | `.local/qa` and `.local/site` ignored by Git |
 
-Local tooling environment: Windows, Node.js **21.7.3**, Git **2.54.0.windows.1**, installed Google Chrome in headless mode. Browser QA used Node's experimental WebSocket flag; Node 22+ is recommended for ongoing use. No npm packages were installed.
+Validation uses dependency-free Node tooling and an installed Chromium-based browser. Node.js 22 or later is recommended for ongoing maintenance. No npm packages are required.
 
 ## Browser and responsive verification
 
@@ -59,6 +59,6 @@ The GitHub workflow is deliberately manual and restricted to `main`. It validate
 - Corporate and trademark facts were supplied by the owner and were not independently verified in a registry.
 - GitHub Actions publication, the live English and French pages, and HTTPS on the `github.io` URL have been verified. Custom-domain routing, custom-domain HTTPS and `.ca` redirects require authorized setup and have not been tested live.
 - The local preview adds defensive HTTP headers. GitHub Pages controls production headers; the preview headers are not a promise about production.
-- The dedicated repository is connected and initial website publication was authorized separately. The local commit identity uses the authenticated GitHub account's no-reply address. DNS / forwarding changes still require separate approval. Instructions are in [DEPLOYMENT.md](DEPLOYMENT.md).
+- Deployment and domain configuration instructions are in [DEPLOYMENT.md](DEPLOYMENT.md). Use a public-safe Git commit identity and keep credentials out of source files.
 
 Re-runnable browser details and screenshots are saved locally in `.local/qa/results.json`, `en-1440.png`, `en-375.png`, `fr-1440.png` and `fr-375.png`. They are ignored by Git. No preview server or browser launched by the completed checks is intentionally left running.
